@@ -1,23 +1,28 @@
-# How Whisper Hears — Accent Bias in ASR
+# How Whisper Hears: Accent Bias in ASR
 
 A Next.js + TypeScript + Tailwind web app extending the original scrollytelling
 prototype into a full multi-page site, per Markus's suggestion.
 
 ## What's in here
 
-- **`/`** — Landing page with headline stats and links to the three sections below.
-- **`/pipeline`** — The scroll-driven "How Whisper Hears" experience, ported from
+- **`/`**: Landing page with the headline finding (the Indian/American WER ratio rising from
+  1.96x on whisper-tiny to 5.20x on whisper-medium) and links to the sections below.
+- **`/pipeline`**: The scroll-driven "How Whisper Hears" experience, ported from
   the standalone HTML version to React + TypeScript, using Framer Motion to track
   scroll position and refs for performant per-frame SVG updates.
-- **`/results`** — A real data dashboard (Recharts) showing the actual WER study
-  results: group comparison, error-type breakdown, phrase-level sensitivity, and
-  the statistical significance test (Mann-Whitney p = 0.0008, Cohen's d = 0.68).
-- **`/wer-calculator`** — A genuinely interactive tool: paste any reference and
+- **`/results`**: A data dashboard (Recharts) with the final paper's results for
+  whisper-tiny, base, small and medium (60 American and 60 Indian English speakers,
+  one-sided Mann-Whitney U), the disparity-ratio chart, and the numeral-normalization
+  finding.
+- **`/model-comparison`**: The same clips on Meta MMS-1B-all and NVIDIA
+  Parakeet-TDT-0.6B-v3.
+- **`/literature`**: Notes on the sources behind the project.
+- **`/wer-calculator`**: A genuinely interactive tool: paste any reference and
   hypothesis text and see Word Error Rate computed live via a Levenshtein
   alignment (the same approach jiwer uses), with substitutions/deletions/
   insertions highlighted word-by-word.
 
-Fully responsive — tested down to phone widths (the pipeline's stepper and side
+Fully responsive and tested down to phone widths (the pipeline's stepper and side
 progress rail hide below the `sm` breakpoint to avoid crowding small screens;
 everything else reflows via standard Tailwind breakpoints).
 
@@ -39,13 +44,13 @@ npm start
 
 ## Deploying
 
-This is a standard Next.js app — the easiest path is:
+This is a standard Next.js app. The easiest path is:
 
 ```bash
 npx vercel
 ```
 
-(or connect the GitHub repo directly at vercel.com — free tier is enough for
+(or connect the GitHub repo directly at vercel.com; the free tier is enough for
 this). Netlify and any other Next.js-compatible host will also work.
 
 ## Project structure
@@ -61,16 +66,19 @@ components/
   Nav.tsx
   pipeline/PipelineExperience.tsx   The big scrollytelling component
   results/*.tsx                     Recharts chart components
+  models/ModelResultsBlock.tsx      NVIDIA and Meta result cards
   wer/WERCalculator.tsx
 lib/
   generative.ts    Waveform/spectrogram math (ported from the HTML prototype)
   zones.ts         Scroll-progress zone timing + captions
-  werData.ts        Real research results
+  werData.ts        Whisper results from the final paper
+  otherModelsData.ts NVIDIA and Meta results
+  literature.ts     Literature notes
   wer.ts           WER calculation (Levenshtein alignment)
 ```
 
 ## Updating the research data
 
-All the real numbers live in one place: `lib/werData.ts`. When you scale up to
-60-70 samples per group or add fine-tuning results, update the arrays there and
-every chart on `/results` updates automatically.
+The Whisper numbers live in `lib/werData.ts` and the NVIDIA and Meta numbers in
+`lib/otherModelsData.ts`. Update the values there and the charts on `/`, `/results`
+and `/model-comparison` update automatically.

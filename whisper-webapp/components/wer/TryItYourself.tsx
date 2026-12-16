@@ -91,7 +91,7 @@ function describeError(code: string, engine: Engine): string {
     case "service-not-allowed":
       return "Microphone access was blocked. Allow it for this site in your browser settings, then try again.";
     case "no-speech":
-      return "No speech was detected — try again and speak a little closer to the mic.";
+      return "No speech was detected. Try again and speak a little closer to the mic.";
     case "audio-capture":
       return "No microphone was found on this device.";
     case "network":
@@ -227,7 +227,7 @@ export default function TryItYourself() {
         setIsListening(true);
       } catch (err) {
         console.error(err);
-        setErrorMsg("Couldn't start dictation — try again.");
+        setErrorMsg("Couldn't start dictation. Try again.");
         setIsListening(false);
       }
     } finally {
@@ -249,8 +249,8 @@ export default function TryItYourself() {
           </>
         ) : (
           <>
-            Speak a sentence and let your own device transcribe it with {engine.name} — the same
-            recognizer behind dictation everywhere else on this machine — then type what you
+            Speak a sentence and let your own device transcribe it with {engine.name} (the same
+            recognizer behind dictation everywhere else on this machine), then type what you
             actually said to see its WER on your voice.
           </>
         )}
@@ -308,7 +308,7 @@ export default function TryItYourself() {
                     {interim && <span className="text-white/40">{transcript ? " " : ""}{interim}</span>}
                   </>
                 ) : (
-                  <span className="text-white/30">— nothing dictated yet —</span>
+                  <span className="text-white/30">Nothing dictated yet</span>
                 )}
               </div>
             </div>
@@ -349,9 +349,9 @@ export default function TryItYourself() {
                   </div>
                 </div>
                 <p className="text-xs text-[var(--muted)] leading-relaxed">
-                  This is {engine.name} on your voice, not Whisper — a different system trained on
+                  This is {engine.name} on your voice, not Whisper. It is a different system trained on
                   different data, so read it alongside the Whisper numbers rather than as the same
-                  measurement. Case and punctuation are normalised away before scoring, so only the
+                  measurement. Case and punctuation are normalized away before scoring, so only the
                   words themselves count.
                 </p>
               </>
@@ -369,9 +369,9 @@ export default function TryItYourself() {
       {support === "supported" && (
         <p className="text-[11px] text-[var(--muted)]/70 mt-5 leading-relaxed">
           {onDevice === null
-            ? `Audio is handled by ${engine.name} — the same path your device already uses for dictation. Depending on your browser and OS that runs either on-device or on ${engine.vendor}'s servers.`
+            ? `Audio is handled by ${engine.name}, the same path your device already uses for dictation. Depending on your browser and OS that runs either on-device or on ${engine.vendor}'s servers.`
             : onDevice
-              ? `Recognition ran on-device — your audio never left this machine.`
+              ? `Recognition ran on-device. Your audio never left this machine.`
               : `Heads up: ${engine.name} sent your audio to ${engine.vendor} to transcribe, the same way it does when you dictate anywhere else on this device.`}
         </p>
       )}

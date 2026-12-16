@@ -70,12 +70,6 @@ export default function ModelResultsBlock({
         <p className="text-xs text-[var(--muted)] break-all">
           {stats.modelId}
         </p>
-
-        {stats.isPlaceholder && (
-          <div className="mt-3 inline-flex rounded-full bg-yellow-500/10 border border-yellow-500/20 px-3 py-1 text-xs text-yellow-300">
-            Placeholder data
-          </div>
-        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3 mb-6">
@@ -95,11 +89,12 @@ export default function ModelResultsBlock({
         </div>
 
         <div className="text-2xl font-extrabold">
-          +{gap}%
+          {stats.ratio.toFixed(2)}×
+          <span className="text-base font-semibold text-[var(--muted)] ml-2">+{gap} pp</span>
         </div>
 
         <div className="text-xs text-[var(--muted)] mt-1">
-          Indian English WER minus US English WER
+          Indian English WER relative to US English WER (ratio, and difference in percentage points)
         </div>
       </div>
 
@@ -124,20 +119,25 @@ export default function ModelResultsBlock({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <StatBox
-            label="p-value"
-            value={stats.significance.pValue.toFixed(5)}
-          />
-          <StatBox
-            label="Cohen's d"
-            value={stats.significance.cohensD.toFixed(2)}
-          />
+          <StatBox label="p-value (one-sided)" value={stats.significance.pLabel} />
+          <StatBox label="Test" value="Mann-Whitney U" />
         </div>
+        <p className="text-sm text-white/80 mt-3">{stats.significance.verdict}</p>
       </div>
+
+      {stats.notes.length > 0 && (
+        <ul className="border-t border-white/10 pt-5 mt-5 space-y-1.5">
+          {stats.notes.map((note) => (
+            <li key={note} className="text-xs text-[var(--muted)] leading-relaxed">
+              {note}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="border-t border-white/10 pt-5 mt-5">
         <div className="text-[11px] uppercase tracking-wider text-[var(--muted)] mb-3">
-          Error types
+          Error types (avg. per clip)
         </div>
 
         <div className="grid grid-cols-2 gap-4">

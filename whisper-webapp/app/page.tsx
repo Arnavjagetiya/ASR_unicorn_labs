@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Waves, BarChart3, Calculator } from "lucide-react";
-import { GROUP_STATS, SIGNIFICANCE } from "@/lib/werData";
+import { WHISPER_SIZES, HEADLINE, N_PER_GROUP, INDIA_COLOR } from "@/lib/werData";
 
 function Card({
   href,
@@ -31,8 +31,6 @@ function Card({
 }
 
 export default function Home() {
-  const [us, india] = GROUP_STATS;
-
   return (
     <div className="pt-32 pb-24 px-6 max-w-5xl mx-auto">
       <div className="text-[11px] uppercase tracking-wider text-[var(--teal)] font-bold mb-3">
@@ -42,23 +40,35 @@ export default function Home() {
         Does Whisper hear everyone equally?
       </h1>
       <p className="text-[var(--muted)] text-lg max-w-2xl leading-relaxed mb-12">
-        An investigation into accent bias in Automatic Speech Recognition — comparing Word Error Rate between
-        US and Indian English on OpenAI&rsquo;s Whisper, with an interactive walkthrough of how the model
-        actually works under the hood.
+        An investigation into accent bias in automatic speech recognition, comparing word error rate between
+        American and Indian English speakers across four sizes of OpenAI&rsquo;s Whisper, with an interactive
+        walkthrough of how the model works under the hood.
       </p>
 
-      <div className="grid grid-cols-3 gap-4 mb-14 max-w-xl">
-        <div>
-          <div className="text-2xl font-extrabold" style={{ color: us.color }}>{(us.mean * 100).toFixed(1)}%</div>
-          <div className="text-xs text-[var(--muted)] mt-1">US English WER</div>
+      <div className="mb-14 max-w-2xl">
+        <div className="text-3xl md:text-4xl font-extrabold" style={{ color: INDIA_COLOR }}>
+          {HEADLINE.ratioTiny.toFixed(2)}× &rarr; {HEADLINE.ratioMedium.toFixed(2)}×
         </div>
-        <div>
-          <div className="text-2xl font-extrabold" style={{ color: india.color }}>{(india.mean * 100).toFixed(1)}%</div>
-          <div className="text-xs text-[var(--muted)] mt-1">Indian English WER</div>
+        <div className="text-sm text-[var(--muted)] mt-2 leading-relaxed">
+          Indian English WER relative to American English WER, from whisper-tiny to whisper-medium. Larger models
+          make fewer errors overall, but the gap between the groups widens.
         </div>
-        <div>
-          <div className="text-2xl font-extrabold">p = {SIGNIFICANCE.pValue}</div>
-          <div className="text-xs text-[var(--muted)] mt-1">Mann-Whitney U</div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+          {WHISPER_SIZES.map((s) => (
+            <div key={s.size} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3">
+              <div className="text-[11px] uppercase tracking-wider text-[var(--muted)]">{s.size}</div>
+              <div className="text-xl font-extrabold mt-1">{s.ratio.toFixed(2)}×</div>
+              <div className="text-[11px] text-[var(--muted)] mt-1">
+                {s.usMean.toFixed(2)}% vs {s.indiaMean.toFixed(2)}%
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-xs text-[var(--muted)] mt-4">
+          n = {N_PER_GROUP} speakers per group. The gap is significant at every size (one-sided Mann-Whitney U,
+          p &le; 2.5 &times; 10<sup>&minus;4</sup>).
         </div>
       </div>
 
@@ -67,21 +77,21 @@ export default function Home() {
           href="/pipeline"
           icon={Waves}
           title="How Whisper Hears"
-          description="A scroll-driven walkthrough of the full pipeline — waveform, spectrogram, encoder, decoder — built from scratch, not a flowchart."
+          description="A scroll-driven walkthrough of the full pipeline (waveform, spectrogram, encoder, decoder), built from scratch rather than as a flowchart."
           accent="#5be3c9"
         />
         <Card
           href="/results"
           icon={BarChart3}
           title="Results Dashboard"
-          description="The real WER data: group comparisons, error-type breakdowns, and which specific phrases are most accent-sensitive."
+          description="WER for all four Whisper sizes, the disparity ratio, and how much of the gap comes from Whisper writing numbers as digits."
           accent="#ff8fae"
         />
         <Card
           href="/wer-calculator"
           icon={Calculator}
           title="WER Calculator"
-          description="Paste any reference and hypothesis text to see Word Error Rate computed live, with the alignment visualised."
+          description="Paste any reference and hypothesis text to see word error rate computed live, with the alignment visualized."
           accent="#f7b955"
         />
       </div>

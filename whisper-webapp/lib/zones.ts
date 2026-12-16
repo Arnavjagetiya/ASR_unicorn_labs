@@ -71,19 +71,19 @@ export interface CaptionEntry {
 }
 
 export const CAPTIONS: CaptionEntry[] = [
-  { zone: "wave", text: 'A microphone captures <b>thousands of amplitude values every second</b> — this jagged line is the literal shape of the sound wave.' },
-  { zone: "fft", text: 'Short overlapping windows are each transformed to reveal <b>which frequencies are present</b> — not just how loud the sound is, but its pitch content.' },
+  { zone: "wave", text: 'A microphone captures <b>thousands of amplitude values every second</b>. This jagged line is the literal shape of the sound wave.' },
+  { zone: "fft", text: 'Short overlapping windows are each transformed to reveal <b>which frequencies are present</b>: not just how loud the sound is, but its pitch content.' },
   { zone: "mel", text: 'Stacking every window side by side, then compressing the frequency axis to match <b>human hearing</b>, produces the spectrogram Whisper actually reads.' },
-  { zone: "encIntro", text: 'The detailed spectrogram is <b>compressed into a shorter sequence</b> — one summary vector per moment, ready for the network to reason about.' },
-  { zone: "encConv", text: '<b>Convolution layers</b> slide across the audio spotting small local patterns — like where a consonant starts or a pitch shifts.' },
+  { zone: "encIntro", text: 'The detailed spectrogram is <b>compressed into a shorter sequence</b>: one summary vector per moment, ready for the network to reason about.' },
+  { zone: "encConv", text: '<b>Convolution layers</b> slide across the audio spotting small local patterns, like where a consonant starts or a pitch shifts.' },
   { zone: "encPos", text: 'The network has no built-in sense of order, so <b>positional encoding</b> stamps each frame with its position in time.' },
-  { zone: "encAttn1", text: '<b>Self-attention</b> lets every moment "look at" nearby moments — connecting the start of a word to what follows it.' },
-  { zone: "encAttn2", text: 'Deeper layers extend this further, linking <b>distant moments</b> too — so the whole clip is understood as one connected whole.' },
+  { zone: "encAttn1", text: '<b>Self-attention</b> lets every moment "look at" nearby moments, connecting the start of a word to what follows it.' },
+  { zone: "encAttn2", text: 'Deeper layers extend this further, linking <b>distant moments</b> too, so the whole clip is understood as one connected whole.' },
   { zone: "encMlp", text: 'A small <b>feed-forward network</b> then processes each position on its own, refining what self-attention just gathered.' },
-  { zone: "handoff", text: 'The result is a set of <b>audio hidden states</b> — a rich, ready-to-use understanding the decoder will consult next.' },
-  { zone: "decTok", text: 'Text generation starts from a single <b>start-of-transcript</b> token — the decoder writes one word at a time from here.' },
+  { zone: "handoff", text: 'The result is a set of <b>audio hidden states</b>: a rich, ready-to-use understanding the decoder will consult next.' },
+  { zone: "decTok", text: 'Text generation starts from a single <b>start-of-transcript</b> token. The decoder writes one word at a time from here.' },
   { zone: "decW1", text: 'Before choosing a word, the decoder uses <b>cross-attention</b> to check back with the audio, confirming what was actually said.' },
   { zone: "decW2", text: 'Each new word also uses <b>self-attention</b> on the words already written, keeping the sentence grammatically coherent.' },
   { zone: "decW3", text: 'At every step, the model scores several <b>candidate next words</b> by probability, and simply picks the most likely one.' },
-  { zone: "final", text: 'Punctuated, capitalised, and complete — this is the <b>finished transcript</b>, generated one word at a time by the process you just scrolled through.' },
+  { zone: "final", text: 'Punctuated, capitalized, and complete: this is the <b>finished transcript</b>, generated one word at a time by the process you just scrolled through.' },
 ];

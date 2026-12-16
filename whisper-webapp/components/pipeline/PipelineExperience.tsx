@@ -413,7 +413,7 @@ export default function PipelineExperience() {
 
               <g ref={gEncConvRef}>
                 <rect ref={convWindowRef} x={120} y={370} width={190} height={160} rx={14} fill="rgba(91,227,201,0.16)" stroke="rgba(91,227,201,0.4)" strokeWidth={1} />
-                <text x={800} y={640} textAnchor="middle" fill="var(--muted)" fontSize={15}>convolution layers detect local patterns across neighbouring frames</text>
+                <text x={800} y={640} textAnchor="middle" fill="var(--muted)" fontSize={15}>convolution layers detect local patterns across neighboring frames</text>
               </g>
 
               <g ref={gEncPosRef}>
@@ -431,7 +431,7 @@ export default function PipelineExperience() {
                   <path key={i} ref={(el) => { attn2LineRefs.current[i] = el; }} d={pathD(attn2Pairs, i)} fill="none" stroke="var(--teal)" strokeWidth={1.4} opacity={0.85} />
                 ))}
               </g>
-              <text x={800} y={200} textAnchor="middle" fill="var(--muted)" fontSize={15}>self-attention — local attention patterns between nearby frames</text>
+              <text x={800} y={200} textAnchor="middle" fill="var(--muted)" fontSize={15}>self-attention: local attention patterns between nearby frames</text>
               <text ref={attn2LabelRef} x={800} y={170} textAnchor="middle" fill="var(--muted)" fontSize={15} opacity={0}>and long-range patterns connecting distant frames</text>
               <text ref={mlpLabelRef} x={800} y={650} textAnchor="middle" fill="var(--muted)" fontSize={15} opacity={0}>a feed-forward network then refines every position independently</text>
               <text ref={encTitleRef} x={800} y={100} textAnchor="middle" fill="var(--foreground)" fontSize={20} fontWeight={700} opacity={0}>The encoder</text>
