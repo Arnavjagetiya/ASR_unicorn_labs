@@ -3,9 +3,9 @@ import Nav from "@/components/Nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "How Whisper Hears — Accent Bias in ASR",
+  title: "How Whisper Hears: Accent Bias in ASR",
   description:
-    "An interactive walkthrough of the Whisper ASR pipeline, plus real WER results comparing US and Indian English accents.",
+    "An interactive walkthrough of the Whisper ASR pipeline, plus WER results comparing American and Indian English speakers across four Whisper sizes.",
 };
 
 export const viewport: Viewport = {

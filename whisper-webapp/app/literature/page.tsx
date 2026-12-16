@@ -12,7 +12,7 @@ export default function LiteraturePage() {
           Recreating Results
         </h1>
         <p className="text-[var(--muted)] max-w-2xl leading-relaxed">
-          Brief notes restating the key findings of each source consulted during this project, in my own words —
+          Brief notes restating the key findings of each source consulted during this project, in my own words,
           covering ASR foundations, evaluation methodology, datasets, and the accent-bias literature that motivates
           the research question.
         </p>

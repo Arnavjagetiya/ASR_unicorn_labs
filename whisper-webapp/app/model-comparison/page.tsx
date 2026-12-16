@@ -13,7 +13,8 @@ export default function ModelComparisonPage() {
         </h1>
         <p className="text-[var(--muted)] max-w-2xl leading-relaxed">
           The same 60 US / 60 Indian English clips run through NVIDIA Parakeet-TDT and Meta MMS, for direct
-          comparison against the Whisper-tiny baseline on the Results tab.
+          comparison against the four Whisper sizes on the Results tab. Both models show a gap (1.89&times; and
+          1.53&times;). Neither model writes numbers as digits, so their gaps are fully acoustic.
         </p>
       </header>
 
